@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>獵魔士熊貓｜64 型目前人格類型 3.3.2</title>
+  <meta name="description" content="獵魔士熊貓獨立原創六軸偏好工具，以 16 個基礎型搭配 AH、AC、OH、OC 子型呈現 64 種目前人格類型。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" type="image/png" href="./assets/demonward-panda-logo.png">
+  <link rel="apple-touch-icon" href="./assets/creator-avatar-v2.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="app-shell">
+  <div class="utility-bar">
+    <button id="languageBtn" class="utility-btn" type="button" aria-label="切換語言">文 EN</button>
+    <button id="themeBtn" class="utility-btn" type="button" aria-label="切換深淺色">◐ <span id="themeText">深色</span></button>
+  </div>
+
+  <section id="coverScreen" class="screen active">
+    <div class="panel cover-panel">
+      <div class="version-badge" data-i18n="version">3.3.2｜自然口語題本</div>
+      <div class="brand-mark">
+        <img src="./assets/creator-avatar-v2.png" alt="獵魔士熊貓 64 型目前人格類型創作者大頭貼" width="156" height="156">
+      </div>
+      <p class="eyebrow">DEMONWARD PANDA 64 · ORIGINAL SIX-AXIS PROFILE</p>
+      <h1 data-i18n="coverTitle">獵魔士熊貓｜64 型目前人格類型</h1>
+      <p class="lead" data-i18n="coverLead">先完成 48 題；接近中線的維度會追加辨識。結果由 16 個四字母基礎型 × AH／AC／OH／OC 四個子型組成。</p>
+
+      <div class="feature-grid">
+        <article><strong>48</strong><span data-i18n="mainQuestions">題生活情境主測驗</span></article>
+        <article><strong>0–12</strong><span data-i18n="extraQuestions">題動態辨識題</span></article>
+        <article><strong>64</strong><span data-i18n="dimensions">種偏好結果組合</span></article>
+      </div>
+
+      <div class="upgrade-list">
+        <p data-i18n="upgrade1">真正 64 種結果＝16 個四字母基礎型 × A/O 行動門檻 × H/C 互動溫度，例如 INTJ-OC。</p>
+        <p data-i18n="upgrade2">50／50 不強迫選邊；單軸平手顯示雙類型，多軸平手顯示多軸未定。</p>
+        <p data-i18n="upgrade3">可在 7–14 天後重測，比較六軸變化，而不是只比較結果代碼。</p>
+      </div>
+
+      <section class="stats-dashboard" aria-labelledby="statsTitle">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="statsEyebrow">2.4.1 基準資料</p>
+          <h2 id="statsTitle" data-i18n="statsTitle">回饋必須連同填答率一起看</h2>
+        </div>
+        <div class="stats-grid">
+          <article><strong>26.9%</strong><span data-i18n="responseRate">回饋填答率（45／167）</span></article>
+          <article><strong>93.3%</strong><span data-i18n="fitRate">填答者主觀符合率（42／45）</span></article>
+        </div>
+        <p data-i18n="statsNote">符合率只代表有回覆者的立即主觀感受，不是測驗準確率或心理計量效度。</p>
+      </section>
+
+      <section class="creator-card" aria-labelledby="creatorTitle">
+        <img class="creator-avatar" src="./assets/creator-avatar-v2.png" alt="創作者 louis.chen_11100 的熊貓守望者大頭貼，右下角有貓掌 Louis Chen 驗證標籤" width="132" height="132">
+        <div class="creator-copy">
+          <p class="eyebrow" data-i18n="creatorEyebrow">VERIFIED CREATOR · 已簽章創作者</p>
+          <h2 id="creatorTitle" data-i18n="creatorTitle">由 louis.chen_11100 製作</h2>
+          <a class="threads-link" href="https://www.threads.com/@louis.chen_11100?hl=zh-tw" rel="me noopener noreferrer" target="_blank">Threads · @louis.chen_11100</a>
+          <p data-i18n="creatorLead">這張創作者大頭貼附有 SHA-256 雜湊與 ECDSA P-256 數位簽章；圖片被修改後，驗證會失敗。</p>
+          <p class="auth-line"><span data-i18n="authenticityLabel">檔案指紋</span>：<code id="authHash">載入中…</code></p>
+          <a class="auth-link" href="./authenticity/VERIFY.md" data-i18n="verifyAuthenticity">查看防偽驗證方式</a>
+        </div>
+      </section>
+
+      <div class="cover-actions">
+        <button id="startBtn" class="primary-btn" type="button" data-i18n="start">開始測驗</button>
+        <button id="resumeBtn" class="secondary-btn hidden" type="button" data-i18n="resume">繼續上次進度</button>
+        <button id="lastResultBtn" class="text-btn hidden" type="button" data-i18n="lastResult">查看上次結果</button>
+      </div>
+
+      <div id="retestReminder" class="retest-reminder hidden">
+        <strong data-i18n="retestReminderTitle">你的重測計畫</strong>
+        <p id="retestReminderText"></p>
+        <button id="startRetestBtn" class="secondary-btn" type="button" data-i18n="startRetest">開始重測</button>
+      </div>
+
+      <label class="consent-row">
+        <input id="analyticsConsent" type="checkbox">
+        <span data-i18n="analyticsConsent">自願提供假名化結果作匿名統計；未勾選仍可完成測驗。</span>
+      </label>
+
+      <details class="privacy-notice">
+        <summary data-i18n="privacySummary">資料與隱私說明</summary>
+        <p data-i18n="privacyBody">若你同意匿名統計，系統會傳送結果分數、題數、近期狀態、粗略活動來源與假名化重測識別碼，不傳送姓名、Email、完整來源網址、IP 或裝置指紋。申請重測時會另行傳送匿名申請碼與雜湊重測碼供人工核准。原始重測碼只保存在本機。</p>
+      </details>
+
+      <p class="disclaimer" data-i18n="coverDisclaimer">
+        本測驗為獨立設計的自我探索工具，僅供娛樂與參考，不作為醫療或心理診斷。
+      </p>
+      <p><a class="auth-link" href="./ORIGINALITY.md" data-i18n="originalityLink">查看原創性與第三方關係聲明</a></p>
+    </div>
+  </section>
+
+  <section id="stateScreen" class="screen">
+    <div class="panel state-panel">
+      <p class="eyebrow">BEFORE YOU BEGIN</p>
+      <h1 data-i18n="stateTitle">最近的生活狀態</h1>
+      <p class="lead small" data-i18n="stateLead">
+        請選擇最接近最近兩週的狀況，這項資訊只用來協助解讀結果。
+      </p>
+
+      <div class="state-options">
+        <button class="state-btn" type="button" data-state="stable">
+          <strong data-i18n="stableTitle">大致穩定</strong>
+          <span data-i18n="stableDesc">作息、工作或情緒和平常差不多。</span>
+        </button>
+
+        <button class="state-btn" type="button" data-state="some">
+          <strong data-i18n="someTitle">有些變動</strong>
+          <span data-i18n="someDesc">最近較忙、較累，或生活有一些調整。</span>
+        </button>
+
+        <button class="state-btn" type="button" data-state="major">
+          <strong data-i18n="majorTitle">明顯變動</strong>
+          <span data-i18n="majorDesc">正經歷重大壓力、轉換或情緒起伏。</span>
+        </button>
+      </div>
+
+      <button id="stateBackBtn" class="text-btn" type="button" data-i18n="back">返回</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" class="screen">
+    <div class="panel quiz-panel">
+      <header class="quiz-header">
+        <div>
+          <p class="eyebrow">DEMONWARD PANDA 64 · VERSION 3</p>
+          <h2 data-i18n="quizTitle">依照平常的自己作答</h2>
+        </div>
+
+        <button id="quitBtn" class="text-btn" type="button" data-i18n="quit">暫停離開</button>
+      </header>
+
+      <div id="adaptiveBanner" class="adaptive-banner hidden" role="status"></div>
+
+      <div class="progress-meta">
+        <span id="progressText"></span>
+        <span id="answeredText"></span>
+      </div>
+
+      <div
+        id="progressTrack"
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuenow="0"
+      >
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-meta">
+          <p id="questionNumber" class="question-number">01</p>
+          <span id="questionKind" class="question-kind"></span>
+        </div>
+
+        <h2 id="questionText" tabindex="-1"></h2>
+
+        <p class="question-hint" data-i18n="questionHint">
+          不用想哪個答案比較理想，選擇更像平常自己的那一項。
+        </p>
+
+        <div id="answerGrid" class="answer-grid" role="group" aria-label="作答選項">
+          <button class="answer-btn" type="button" data-answer="agree">
+            <span class="answer-key">1</span>
+            <span>
+              <strong data-i18n="agree">符合</strong>
+              <small data-i18n="agreeDesc">多數情況像我</small>
+            </span>
+          </button>
+
+          <button class="answer-btn" type="button" data-answer="neutral">
+            <span class="answer-key">2</span>
+            <span>
+              <strong data-i18n="neutral">部分符合</strong>
+              <small data-i18n="neutralDesc">看情況，或兩邊都像</small>
+            </span>
+          </button>
+
+          <button class="answer-btn" type="button" data-answer="disagree">
+            <span class="answer-key">3</span>
+            <span>
+              <strong data-i18n="disagree">不符合</strong>
+              <small data-i18n="disagreeDesc">多數情況不像我</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="quiz-footer">
+        <button id="prevBtn" class="secondary-btn" type="button" data-i18n="prev">上一題</button>
+        <p data-i18n="autoHint">選擇後會自動前往下一題</p>
+        <button id="nextBtn" class="primary-btn compact" type="button" disabled>下一題</button>
+      </footer>
+    </div>
+  </section>
+
+  <section id="quickResultScreen" class="screen">
+    <div class="panel quick-result-panel">
+      <nav class="result-steps" aria-label="結果閱讀進度">
+        <span class="active"><b>1</b><span data-i18n="quickStep">初步結果</span></span>
+        <i aria-hidden="true"></i>
+        <span><b>2</b><span data-i18n="fullStep">完整分析</span></span>
+      </nav>
+
+      <div class="quick-result-shell">
+        <header class="quick-result-hero">
+          <span class="completion-pill" data-i18n="quizCompleted">作答完成</span>
+          <p class="eyebrow">FIRST LOOK · CURRENT PROFILE</p>
+          <p class="result-label" data-i18n="quickResultLabel">你的初步結果</p>
+          <h1 id="quickDisplayType" class="result-type" tabindex="-1">INTJ-OC</h1>
+          <h2 id="quickResultName" class="result-name"></h2>
+          <p id="quickResultSummary" class="result-summary"></p>
+          <div id="quickAxisSummary" class="quick-axis-summary"></div>
+        </header>
+
+        <section class="quick-feedback-card" aria-labelledby="quickFeedbackTitle">
+          <div class="feedback-mark" aria-hidden="true">?</div>
+          <p class="eyebrow" data-i18n="firstImpression">第一印象</p>
+          <h2 id="quickFeedbackTitle" data-i18n="quickFeedbackTitle">這個初步結果準嗎？</h2>
+          <p class="quick-feedback-lead" data-i18n="quickFeedbackLead">請依第一直覺選擇；完整分析稍後仍可查看。</p>
+
+          <div class="quick-choice-grid">
+            <button id="quickYesBtn" class="fit-choice fit-yes" type="button">
+              <span class="fit-icon" aria-hidden="true">✓</span>
+              <span><strong data-i18n="quickYes">大致準確</strong><small data-i18n="quickYesDesc">整體描述像我</small></span>
+            </button>
+
+            <button id="quickNoBtn" class="fit-choice fit-no" type="button">
+              <span class="fit-icon" aria-hidden="true">×</span>
+              <span><strong data-i18n="quickNo">不太準確</strong><small data-i18n="quickNoDesc">有字母或維度不像我</small></span>
+            </button>
+          </div>
+
+          <form id="quickFeedbackDetailForm" class="feedback-detail quick-feedback-detail hidden">
+            <fieldset>
+              <legend data-i18n="quickMismatchLegend">哪個字母或維度不符合？請至少選一項</legend>
+              <div id="quickMismatchOptions" class="mismatch-options"></div>
+            </fieldset>
+            <div class="quick-detail-actions">
+              <button id="quickFeedbackSubmitBtn" class="primary-btn compact" type="submit" data-i18n="quickFeedbackSubmit">送出並看完整分析</button>
+              <button id="quickFeedbackCancelBtn" class="text-btn" type="button" data-i18n="feedbackCancel">取消</button>
+            </div>
+          </form>
+
+          <p id="quickFeedbackStatus" class="status-text" aria-live="polite"></p>
+          <button id="quickContinueBtn" class="text-btn continue-link" type="button" data-i18n="quickContinue">先看完整分析</button>
+          <p class="microcopy" data-i18n="quickFeedbackPrivacy">選擇準或不準會送出這次假名化結果與回饋；不選也能查看完整分析。</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel result-panel">
+      <nav class="result-steps full-result-steps" aria-label="結果閱讀進度">
+        <span class="complete"><b>✓</b><span data-i18n="quickStep">初步結果</span></span>
+        <i aria-hidden="true"></i>
+        <span class="active"><b>2</b><span data-i18n="fullStep">完整分析</span></span>
+      </nav>
+
+      <header class="result-hero">
+        <p class="eyebrow">YOUR CURRENT PREFERENCE PROFILE</p>
+        <p class="result-label" data-i18n="resultLabel">你目前的人格類型</p>
+
+        <h1 id="displayType" class="result-type">INTJ-OC</h1>
+        <h2 id="resultName" class="result-name"></h2>
+        <p id="profileVariant" class="profile-variant"></p>
+        <p id="resultSummary" class="result-summary"></p>
+      </header>
+
+      <div class="headline-metrics">
+        <article>
+          <span data-i18n="technicalType">技術性六字母歸類</span>
+          <strong id="technicalType"></strong>
+        </article>
+
+        <article>
+          <span data-i18n="nearLabel">接近類型</span>
+          <strong id="nearType"></strong>
+        </article>
+
+        <article>
+          <span data-i18n="flexReferenceLabel">核心彈性參考碼（非 64 型結果）</span>
+          <strong id="flexProfileId"></strong>
+        </article>
+
+        <article>
+          <span data-i18n="clarityLabel">傾向明確度</span>
+          <strong id="clarityText"></strong>
+        </article>
+
+        <article>
+          <span data-i18n="consistencyLabel">回答模式一致度</span>
+          <strong id="consistencyText"></strong>
+        </article>
+      </div>
+
+      <div id="stateResultNote" class="state-result-note hidden"></div>
+      <div id="adaptiveSummary" class="balance-notice hidden"></div>
+      <div id="retestComparison" class="retest-comparison hidden"></div>
+      <div id="dimensionResults" class="dimension-results"></div>
+
+      <section class="core-axis-guide-section" aria-labelledby="coreAxisGuideTitle">
+        <div class="section-heading">
+          <h3 id="coreAxisGuideTitle" data-i18n="coreAxisGuideTitle">EI／SN／TF／JP 代表什麼？</h3>
+          <p data-i18n="coreAxisGuideLead">四軸都只是相對偏好，不表示能力高低。帶有外框的項目是本次最接近中線的核心軸。</p>
+        </div>
+        <div id="coreAxisGuide" class="core-axis-guide"></div>
+      </section>
+
+      <div class="report-grid">
+        <article>
+          <h3 data-i18n="thinking">思考與理解</h3>
+          <p id="thinkingReport"></p>
+        </article>
+
+        <article>
+          <h3 data-i18n="relation">互動與關係</h3>
+          <p id="relationReport"></p>
+        </article>
+
+        <article>
+          <h3 data-i18n="work">工作與行動</h3>
+          <p id="workReport"></p>
+        </article>
+
+        <article>
+          <h3 data-i18n="blindspot">可能的盲點</h3>
+          <p id="blindspotReport"></p>
+        </article>
+      </div>
+
+      <section class="feedback-section">
+        <h3 data-i18n="feedbackTitle">這份結果符合你嗎？</h3>
+
+        <div class="feedback-actions">
+          <button id="feedbackYesBtn" class="secondary-btn" type="button" data-i18n="feedbackYes">
+            大致符合
+          </button>
+
+          <button id="feedbackPartialBtn" class="secondary-btn" type="button" data-i18n="feedbackPartial">
+            部分符合
+          </button>
+
+          <button id="feedbackNoBtn" class="secondary-btn" type="button" data-i18n="feedbackNo">
+            不太符合
+          </button>
+        </div>
+
+        <form id="feedbackDetailForm" class="feedback-detail hidden">
+          <fieldset>
+            <legend data-i18n="mismatchLegend">哪些字母或維度不符合？可複選</legend>
+            <div id="mismatchOptions" class="mismatch-options"></div>
+          </fieldset>
+          <button id="feedbackSubmitBtn" class="primary-btn compact" type="submit" data-i18n="feedbackSubmit">送出詳細回饋</button>
+          <button id="feedbackCancelBtn" class="text-btn" type="button" data-i18n="feedbackCancel">取消</button>
+        </form>
+
+        <p id="feedbackStatus" class="status-text" aria-live="polite"></p>
+        <p class="microcopy" data-i18n="feedbackPrivacy">送出回饋代表你同意依上方隱私說明處理本次假名化結果；主觀符合率不等於準確率。</p>
+      </section>
+
+      <section class="retest-section">
+        <h3 data-i18n="retestTitle">7–14 天後再比較一次</h3>
+        <p data-i18n="retestLead">重測計畫只在這個瀏覽器保存原始代碼；伺服器只接收雜湊後的識別碼。</p>
+        <button id="scheduleRetestBtn" class="secondary-btn" type="button" data-i18n="scheduleRetest">安排 10 天後重測</button>
+        <p id="retestStatus" class="status-text" aria-live="polite"></p>
+      </section>
+
+      <div class="result-actions">
+        <button id="copyBtn" class="secondary-btn" type="button" data-i18n="copy">
+          複製結果
+        </button>
+
+        <button id="shareCardBtn" class="secondary-btn" type="button" data-i18n="share">
+          下載分享卡
+        </button>
+
+        <button id="restartBtn" class="primary-btn compact" type="button" data-i18n="restart">
+          重新測驗
+        </button>
+      </div>
+
+      <p id="actionStatus" class="status-text" aria-live="polite"></p>
+
+      <p class="disclaimer" data-i18n="resultDisclaimer">
+        結果反映這次作答中的相對偏好；X 代表該維度即使追加題後仍接近中線。
+      </p>
+
+      <p class="legal-note" data-i18n="independentNotice">「獵魔士熊貓」是本站的角色識別；題目、六軸定義、結果文案與四向星徽均採本站獨立表達，不使用第三方角色名稱、官方標誌或官方結果文案，也不表示任何合作或授權關係。本工具不得用於醫療、招募、升遷、信用、保險或其他重大決策。</p>
+      <p><a class="auth-link" href="./ORIGINALITY.md" data-i18n="originalityLink">查看原創性與第三方關係聲明</a></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="retestGateDialog" class="retest-gate-dialog" aria-labelledby="retestGateTitle">
+  <div class="retest-gate-card">
+    <p class="eyebrow">RETEST ACCESS</p>
+    <h2 id="retestGateTitle" data-i18n="retestGateTitle">重新測驗需先取得許可</h2>
+    <p data-i18n="retestGateBody">本站不蒐集 IP。偵測到這個瀏覽器已有完成紀錄，請將申請碼私訊創作者；核准後回到這裡檢查，才會開放重測。</p>
+
+    <div class="retest-code-box">
+      <span data-i18n="retestRequestCode">匿名重測申請碼</span>
+      <strong id="retestRequestCode">IH64-0000-0000</strong>
+    </div>
+
+    <div class="retest-gate-actions">
+      <button id="copyRetestRequestBtn" class="secondary-btn" type="button" data-i18n="copyRetestRequest">複製私訊內容</button>
+      <a id="threadsRetestLink" class="primary-btn compact" href="https://www.threads.com/@louis.chen_11100?hl=zh-tw" rel="noopener noreferrer" target="_blank" data-i18n="contactThreads">前往 Threads 私訊</a>
+      <button id="checkRetestApprovalBtn" class="primary-btn compact" type="button" data-i18n="checkRetestApproval">檢查是否已核准</button>
+      <button id="cancelRetestGateBtn" class="text-btn" type="button" data-i18n="retestGateCancel">稍後再說</button>
+    </div>
+
+    <p id="retestGateStatus" class="status-text" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+ <script src="./script.js" defer></script>
+</body>
+</html>

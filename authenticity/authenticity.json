@@ -1,0 +1,12 @@
+{
+    "schema":  "inner-hunter-authenticity/v1",
+    "ownerThreadsId":  "louis.chen_11100",
+    "ownerProfileUrl":  "https://www.threads.com/@louis.chen_11100",
+    "asset":  "assets/creator-avatar-v2.png",
+    "mediaType":  "image/png",
+    "sha256":  "303b1401bfce1d281ab542fd87b3a3fa351a068c746a0cc9d75d0df4d8efc6af",
+    "signatureAlgorithm":  "ECDSA-P256-SHA256",
+    "publicKeyFingerprint":  "a7cb233cb289f80bd5b6e24757aed991dffa569754c8f0e86181b0a0166160a2",
+    "signedAt":  "2026-08-06T04:28:54.9242822Z",
+    "statement":  "This signature authenticates the exact published avatar bytes; any edit or recompression invalidates verification."
+}
